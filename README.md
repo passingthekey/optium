@@ -12,7 +12,7 @@ Optium measures the server's rolling tick time and automatically lowers view dis
 - Staggers block-entity ticking across game ticks (default: each block entity ticks once every 10 ticks), spreading work across the interval. This deliberately slows block-entity machines and is configurable. This behavior is server-wide, including modded block entities.
 - Hysteresis and consecutive sample thresholds prevent rapid distance oscillation.
 - `/optium status` reports active distances, adaptive state, and average server tick time.
-- `/optium reload` reloads settings live. Both commands require operator permission level 2.
+- `/optium reload` reloads settings live. `/optium` without arguments shows status.
 - Invalid settings are reported and do not replace the active configuration.
 - Built-in auto-updater: checks `update.json` on startup and downloads a newer release JAR when available, applying it on the next server restart.
 

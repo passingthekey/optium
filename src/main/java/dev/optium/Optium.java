@@ -8,7 +8,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.permissions.Permissions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -34,7 +33,7 @@ public final class Optium implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STARTED.register(Optium::loadAndApplyAtStartup);
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
 				dispatcher.register(literal("optium")
-						.requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+						.executes(context -> status(context.getSource()))
 						.then(literal("reload").executes(context -> reload(context.getSource())))
 						.then(literal("status").executes(context -> status(context.getSource())))));
 	}
