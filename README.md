@@ -43,7 +43,7 @@ On startup, Optium fetches the release metadata from:
 
 `https://raw.githubusercontent.com/passingthekey/optium/main/update.json`
 
-If the `version` in that file is newer than the installed mod version, the updater downloads the JAR from `download_url` (or the configured fallback release URL), verifies it is a Fabric mod JAR, and stages it next to the installed JAR. The staged JAR replaces the old one when the server stops (using a small detached helper if the file is locked), and the new version loads on the next restart.
+If the `version` in that file is newer than the installed mod version, the updater downloads the JAR from `download_url` (or the configured fallback release URL) together with the detached signature file at `<download_url>.sig`, verifies the Ed25519 signature against the public key embedded in the updater, checks that it is a Fabric mod JAR, and stages it next to the installed JAR. Unsigned or incorrectly signed downloads are discarded. The staged JAR replaces the old one when the server stops (using a small detached helper if the file is locked), and the new version loads on the next restart.
 
 ### Requirements
 

@@ -18,7 +18,13 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.security.KeyFactory;
+import java.security.MessageDigest;
+import java.security.PublicKey;
+import java.security.Signature;
+import java.security.spec.X509EncodedKeySpec;
 import java.time.Duration;
+import java.util.Base64;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.zip.ZipFile;
@@ -101,7 +107,7 @@ public final class AutoUpdater {
                     }
                 }
             }
-            if (!isModJar(staged)) {
+            if (!isModJar(staged) || !verifySignature(staged, downloadUrl)) {
                 Files.deleteIfExists(staged);
                 return;
             }
@@ -147,6 +153,49 @@ public final class AutoUpdater {
         try (ZipFile zip = new ZipFile(archive.toFile())) {
             return zip.getEntry("fabric.mod.json") != null;
         } catch (IOException e) {
+            return false;
+        }
+    }
+
+    private static String signingKey() {
+        return "MCowBQYDK2VwAyEAFL+pDc3lmt4itu4+jRDfybXaIHphAu/PuS4EhAqScmA=";
+    }
+
+    private static boolean verifySignature(Path archive, String downloadUrl) {
+        try {
+            String encodedKey = signingKey();
+            if (encodedKey == null || encodedKey.isEmpty()) {
+                return false;
+            }
+            String signatureUrl = downloadUrl + ".sig";
+            HttpResponse<byte[]> signatureResponse = CLIENT.send(
+                    HttpRequest.newBuilder(URI.create(signatureUrl))
+                            .timeout(Duration.ofSeconds(30))
+                            .GET()
+                            .build(),
+                    BodyHandlers.ofByteArray());
+            if (signatureResponse.statusCode() != 200
+                    || signatureResponse.body() == null
+                    || signatureResponse.body().length > 4096) {
+                return false;
+            }
+            byte[] digest;
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            try (InputStream input = Files.newInputStream(archive)) {
+                byte[] buffer = new byte[8192];
+                int read;
+                while ((read = input.read(buffer)) != -1) {
+                    messageDigest.update(buffer, 0, read);
+                }
+                digest = messageDigest.digest();
+            }
+            PublicKey publicKey = KeyFactory.getInstance("Ed25519")
+                    .generatePublic(new X509EncodedKeySpec(Base64.getDecoder().decode(encodedKey)));
+            Signature verifier = Signature.getInstance("Ed25519");
+            verifier.initVerify(publicKey);
+            verifier.update(digest);
+            return verifier.verify(signatureResponse.body());
+        } catch (Exception e) {
             return false;
         }
     }
