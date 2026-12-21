@@ -51,7 +51,7 @@ public final class Optium implements ModInitializer {
 					LOGGER.warn("Could not write Optium first-start marker {}.", FIRST_START_MARKER, exception);
 				}
 			}
-		} catch (IOException | IllegalArgumentException exception) {
+		} catch (Exception exception) {
 			LOGGER.error("Could not load Optium settings from {}. The server's existing distances are unchanged.",
 					CONFIG_PATH, exception);
 		}
@@ -87,7 +87,7 @@ public final class Optium implements ModInitializer {
 									config.simulationDistance())),
 					false);
 			return Command.SINGLE_SUCCESS;
-		} catch (IOException | IllegalArgumentException exception) {
+		} catch (Exception exception) {
 			LOGGER.error("Could not reload Optium settings from {}.", CONFIG_PATH, exception);
 			source.sendFailure(Component.literal("Optium could not reload its settings: " + exception.getMessage()));
 			return 0;

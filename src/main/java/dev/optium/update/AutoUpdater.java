@@ -57,7 +57,7 @@ public final class AutoUpdater {
                 return;
             }
             String checkUrl = "https://raw.githubusercontent.com/passingthekey/optium/main/update.json";
-            String fallbackUrl = "https://github.com/passingthekey/optium/releases/latest/download/optium-1.0.1.jar";
+            String fallbackUrl = "https://github.com/passingthekey/optium/releases/latest/download/optium-1.0.2.jar";
             JsonObject metadata = fetchMetadata(checkUrl);
             if (metadata == null) {
                 return;
@@ -253,7 +253,7 @@ public final class AutoUpdater {
                     Files.move(staged, self, StandardCopyOption.REPLACE_EXISTING);
                 }
                 return;
-            } catch (IOException | RuntimeException ignored) {
+            } catch (Exception ignored) {
             }
             boolean windows = System.getProperty("os.name").toLowerCase().contains("win");
             Path javaExecutable = Path.of(
