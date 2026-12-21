@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.optium.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BoundTickingBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

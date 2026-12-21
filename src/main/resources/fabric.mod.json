@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "optium",
+  "version": "${version}",
+  "name": "Optium",
+  "description": "Lightweight server performance settings with an operator-only live reload command.",
+  "authors": [
+    "Optium"
+  ],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "dev.optium.Optium"
+    ]
+  },
+  "mixins": [
+    "optium.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Optium",
+  "version": "1.0.1",
+  "minecraft_version": "1.21.11",
+  "release_channel": "release",
+  "status": "stable",
+  "changelog": "Optium 1.0.1: performance settings and updater improvements.",
+  "download_url": "https://github.com/passingthekey/optium/releases/latest/download/optium-1.0.1.jar",
+  "homepage": "https://github.com/passingthekey/optium",
+  "promos": {
+    "1.21.11-latest": "1.0.1",
+    "1.21.11-recommended": "1.0.1"
+  }
+}

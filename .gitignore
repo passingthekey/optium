@@ -1,0 +1,8 @@
+.gradle/
+build/
+run/
+config/optium.json
+*.log
+.idea/
+*.iml
+out/
